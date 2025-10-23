@@ -1,0 +1,1753 @@
+/* Home.css - namespaced under .home-integrated for global safety */
+.home-page {
+  width: 100%;
+}
+
+/* Integrated Home Design */
+.home-integrated {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.home-integrated .container {
+  max-width: 1800px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Hero and heading consolidated */
+.home-integrated .hero-section {
+  position: relative;
+  text-align: center;
+  padding: 0.5rem 0 0;
+  overflow: visible;
+  background: transparent;
+  margin-bottom: 1.5rem ;
+}
+
+.home-integrated .hero-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 0 0.5rem; 
+  min-width: 100%;
+}
+
+.home-integrated .hero-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  margin: 0; /* remove all margins so title sits flush */
+}
+
+.home-integrated .gradient-text {
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.home-integrated .hero-description {
+  font-size: 0.95rem; 
+  color: var(--text-secondary);
+  margin: 0.25rem 0 0; 
+  line-height: 1.45;
+}
+
+.home-integrated .hero-content > .hero-title,
+.home-integrated h1.hero-title {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.home-integrated .hero-content > .hero-description,
+.home-integrated .hero-section p.hero-description,
+.home-integrated p.hero-description {
+  font-size: 1rem !important;
+  margin: 0.25rem auto !important;
+  line-height: 1.45 !important;
+}
+
+.home-integrated .section-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 1rem;
+}
+
+.home-integrated .section-title {
+  font-size: 2.25rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  color: var(--text-primary);
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.home-integrated .section-description {
+  font-size: 1.125rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+/* Enhanced form section with full-width structure */
+.profile-section {
+  /* Full-width breakout pattern */
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  
+  border-radius: 0;
+  padding: 3rem 2rem;
+  backdrop-filter: blur(20px) saturate(1.3);
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.1) 0%, 
+    rgba(255, 255, 255, 0.05) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-left: none;
+  border-right: none;
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.1),
+    0 8px 32px rgba(99, 102, 241, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Add subtle pattern overlay */
+.profile-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.03) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Ensure content stays above overlay */
+.profile-section > * {
+  position: relative;
+  z-index: 1;
+}
+
+.home-integrated .form-section {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+/* Form section header */
+.home-integrated .form-section-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.home-integrated .form-section-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.home-integrated .form-section-subtitle {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.home-integrated .form-group {
+  transition: all 0.3s ease;
+}
+.home-integrated .form-group.entering {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+.home-integrated .form-group.entered {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.profile-section .form-group,
+.form-wizard-container .form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.profile-section .form-label,
+.form-wizard-container .form-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+  text-transform: none;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.profile-section .form-label::after,
+.form-wizard-container .form-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.1) 0%, transparent 100%);
+}
+
+.home-integrated .form-input,
+.home-integrated .form-select {
+  padding: 1rem 1.25rem;
+  border-radius: 0.75rem;
+  background: rgba(255,255,255,0.04);
+  border: 2px solid rgba(255,255,255,0.12);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 
+    inset 0 2px 8px rgba(0,0,0,0.1),
+    0 2px 6px rgba(0,0,0,0.06),
+    0 0 0 0 rgba(99,102,241,0);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.5;
+  backdrop-filter: blur(10px);
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+/* Custom dropdown arrow for select elements */
+.home-integrated .form-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236366f1' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 16px;
+  padding-right: 3rem;
+  cursor: pointer;
+}
+
+.home-integrated .form-input,
+.home-integrated .form-select,
+.home-integrated .form-textarea {
+  width: 100%;
+}
+
+.home-integrated .form-input::placeholder {
+  color: rgba(160,160,184,0.5);
+  font-weight: 400;
+  font-size: 0.9rem;
+}
+
+.home-integrated .form-input:focus,
+.home-integrated .form-select:focus {
+  outline: none;
+  border-color: #6366f1;
+  background: rgba(99,102,241,0.08);
+  box-shadow: 
+    0 0 0 3px rgba(99,102,241,0.2),
+    0 8px 30px rgba(99,102,241,0.25),
+    inset 0 2px 8px rgba(0,0,0,0.1);
+  transform: translateY(-2px) scale(1.005);
+}
+
+.home-integrated .form-input:hover,
+.home-integrated .form-select:hover {
+  border-color: rgba(99,102,241,0.3);
+  background: rgba(255,255,255,0.06);
+  box-shadow: 
+    inset 0 2px 8px rgba(0,0,0,0.1),
+    0 4px 12px rgba(0,0,0,0.08);
+}
+
+.home-integrated .form-textarea {
+  min-height: 120px;
+}
+
+.home-integrated .form-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 3rem 2.5rem;
+  align-items: start;
+  width: 100%;
+  max-width: none;
+  padding: 0 1rem;
+}
+
+/* Form field groups with better visual separation */
+.home-integrated .field-group {
+  grid-column: 1 / -1;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 1.25rem;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  transition: all 0.3s ease;
+  width: 90%;
+}
+
+.home-integrated .field-group:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.home-integrated .field-group-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.home-integrated .field-group-title::before {
+  content: '';
+  width: 4px;
+  height: 1.25rem;
+  background: var(--accent-gradient);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.home-integrated .field-group .form-grid {
+  margin-bottom: 0;
+  gap: 2rem 1.5rem;
+}
+
+.home-integrated .form-group { 
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Wizard-specific field group styles */
+.form-wizard-container .field-group {
+  grid-column: 1 / -1;
+  max-width: 1200px;
+  margin: 0 auto 0.75rem auto;
+  background: rgba(255, 255, 255, 0.008);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  border-radius: 0.75rem;
+  padding: clamp(0.75rem, 1.5vw, 1rem);
+  transition: all 0.3s ease;
+}
+
+.form-wizard-container .field-group:hover {
+  background: rgba(255, 255, 255, 0.015);
+  border-color: rgba(255, 255, 255, 0.06);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+}
+
+.form-wizard-container .field-group-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.form-wizard-container .field-group-title::before {
+  content: '';
+  width: 3px;
+  height: 0.8rem;
+  background: var(--accent-gradient);
+  border-radius: 1.5px;
+  flex-shrink: 0;
+}
+
+.form-wizard-container .field-group .form-grid {
+  margin-bottom: 0;
+  gap: 0.75rem 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+/* Wizard-specific form input styles */
+.form-wizard-container .form-input,
+.form-wizard-container .form-select {
+  padding: 0.875rem 1.125rem;
+  border-radius: 0.625rem;
+  background: rgba(255,255,255,0.04);
+  border: 1.5px solid rgba(255,255,255,0.1);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 
+    inset 0 1px 4px rgba(0,0,0,0.08),
+    0 1px 3px rgba(0,0,0,0.05);
+}
+
+/* Custom dropdown arrow for wizard select elements */
+.form-wizard-container .form-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236366f1' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.875rem center;
+  background-size: 14px;
+  padding-right: 2.5rem;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+.form-wizard-container .form-input:focus,
+.form-wizard-container .form-select:focus {
+  background: rgba(99,102,241,0.08);
+  border-color: #6366f1;
+  box-shadow: 
+    0 0 0 3px rgba(99,102,241,0.2),
+    0 6px 20px rgba(99,102,241,0.2),
+    inset 0 1px 4px rgba(0,0,0,0.08);
+  transform: translateY(-1px) scale(1.005);
+}
+
+.form-wizard-container .form-input:hover,
+.form-wizard-container .form-select:hover {
+  border-color: rgba(99,102,241,0.25);
+  background: rgba(255,255,255,0.06);
+  box-shadow: 
+    inset 0 1px 4px rgba(0,0,0,0.08),
+    0 2px 8px rgba(0,0,0,0.06);
+}
+
+/* Dark mode specific dropdown styling - CONSOLIDATED */
+
+/* REMOVED DUPLICATE RULES - Using consolidated styling below */
+
+/* SINGLE COMPREHENSIVE DARK MODE SELECT STYLING */
+[data-theme="dark"] select,
+[data-theme="dark"] .form-select {
+  background: rgba(15, 23, 42, 0.8) !important;
+  color: rgba(248, 250, 252, 0.95) !important;
+  border: 1px solid rgba(71, 85, 105, 0.4) !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  appearance: none !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23a1a1aa' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") !important;
+  background-position: right 0.75rem center !important;
+  background-repeat: no-repeat !important;
+  background-size: 1rem 1rem !important;
+  padding-right: 2.5rem !important;
+}
+
+[data-theme="dark"] select:focus,
+[data-theme="dark"] .form-select:focus {
+  background: rgba(15, 23, 42, 0.95) !important;
+  border-color: #6366f1 !important;
+  color: rgba(248, 250, 252, 1) !important;
+}
+
+[data-theme="dark"] select:hover,
+[data-theme="dark"] .form-select:hover {
+  background: rgba(15, 23, 42, 0.9) !important;
+  border-color: rgba(99, 102, 241, 0.3) !important;
+}
+
+[data-theme="dark"] select option,
+[data-theme="dark"] .form-select option {
+  background-color: rgb(15, 23, 42) !important;
+  color: rgba(248, 250, 252, 0.95) !important;
+}
+
+.form-wizard-container .form-help {
+  font-size: 0.75rem;
+  padding: 0.375rem 0.75rem;
+  margin-top: 0.375rem;
+  color: rgba(160, 160, 184, 0.75);
+  border-left: 2px solid rgba(99, 102, 241, 0.25);
+  background: rgba(99, 102, 241, 0.05);
+  border-radius: 0.4rem;
+  backdrop-filter: blur(8px);
+}
+
+.form-wizard-container .form-label {
+  font-size: 0.85rem;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* Policy type section matching field group style */
+.form-wizard-container .policy-type-section {
+  grid-column: 1 / -1;
+  max-width: 800px;
+  margin: 0 auto 0.75rem auto;
+  background: rgba(255, 255, 255, 0.008);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  border-radius: 0.75rem;
+  padding: clamp(0.75rem, 1.5vw, 1rem);
+  transition: all 0.3s ease;
+}
+
+.form-wizard-container .policy-type-section:hover {
+  background: rgba(255, 255, 255, 0.015);
+  border-color: rgba(255, 255, 255, 0.06);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="dark"] .form-select:hover {
+  border-color: rgba(99, 102, 241, 0.6) !important;
+  background: rgba(15, 23, 42, 0.9) !important;
+}
+
+/* Enhanced animations for smoother experience */
+.form-select {
+  will-change: transform, opacity;
+}
+
+.form-select::after {
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  .form-select::after {
+    right: 0.75rem;
+    width: 14px;
+    height: 14px;
+  }
+  
+  [data-theme="dark"] .form-select::after {
+    right: 0.5rem !important;
+    width: 14px !important;
+    height: 14px !important;
+  }
+}
+
+/* Focus and active state improvements */
+.form-select:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+}
+
+[data-theme="dark"] .form-select:focus {
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.3) !important;
+}form-wizard-container .policy-type-header .form-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.form-wizard-container .policy-type-header .form-label::before {
+  content: '';
+  width: 3px;
+  height: 0.8rem;
+  background: var(--accent-gradient);
+  border-radius: 1.5px;
+  flex-shrink: 0;
+}
+
+.form-wizard-container .policy-type-header .form-help {
+  font-size: 0.75rem;
+  margin-bottom: 0.75rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.form-wizard-container .radio-group-inline {
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.form-wizard-container .radio-label-inline {
+  padding: 0.75rem 1.25rem;
+  min-height: 2.75rem;
+  font-size: 0.875rem;
+  border-radius: 0.75rem;
+  background: rgba(255,255,255,0.04);
+  border: 2px solid rgba(255,255,255,0.1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.form-wizard-container .radio-label-inline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(99,102,241,0.12), transparent);
+  transition: left 0.5s ease;
+}
+
+.form-wizard-container .radio-label-inline:hover::before {
+  left: 100%;
+}
+
+.form-wizard-container .radio-label-inline:hover {
+  background: rgba(99,102,241,0.08);
+  border-color: rgba(99,102,241,0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(99,102,241,0.2);
+}
+
+.form-wizard-container .radio-label-inline:has(input[type="radio"]:checked) {
+  background: linear-gradient(135deg, rgba(99,102,241,0.18), rgba(139,92,246,0.12));
+  border-color: #6366f1;
+  box-shadow: 
+    0 6px 25px rgba(99,102,241,0.3),
+    0 3px 10px rgba(99,102,241,0.2),
+    inset 0 1px 2px rgba(255,255,255,0.25);
+  transform: translateY(-2px);
+}
+
+@media (min-width: 1200px) {
+  .home-integrated .form-grid {
+    gap: 3rem 2.5rem;
+  }
+  
+  .profile-section {
+    padding: 4rem 2rem;
+  }
+  
+  .home-integrated .section-title {
+    font-size: 2.5rem;
+  }
+  
+  .home-integrated .section-description {
+    font-size: 1.1875rem;
+  }
+}
+
+.home-integrated .policy-type-section {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.08) 0%, rgba(139, 92, 246, 0.05) 100%);
+  border: 2px solid rgba(99, 102, 241, 0.18);
+  border-radius: 1.125rem;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 
+    0 6px 24px rgba(99, 102, 241, 0.15),
+    inset 0 1px 2px rgba(255, 255, 255, 0.12);
+  transition: all 0.3s ease;
+}
+
+.home-integrated .policy-type-section:hover {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 8px 32px rgba(99, 102, 241, 0.2),
+    inset 0 1px 2px rgba(255, 255, 255, 0.15);
+  border-color: rgba(99, 102, 241, 0.25);
+}
+
+.home-integrated .policy-type-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.home-integrated .policy-type-header {
+  text-align: center;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid rgba(99, 102, 241, 0.15);
+}
+
+.home-integrated .policy-type-header .form-label {
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  display: block;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.home-integrated .policy-type-header .form-label::after {
+  display: none;
+}
+
+.home-integrated .policy-type-header .form-help {
+  font-size: 0.9rem;
+  color: rgba(160, 160, 184, 0.9);
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font-style: normal;
+}
+
+.home-integrated .form-help {
+  font-size: 0.8rem;
+  color: rgba(160, 160, 184, 0.8);
+  margin-bottom: 0;
+  line-height: 1.5;
+  font-style: italic;
+  font-weight: 400;
+  margin-top: 0.4rem;
+  padding-left: 0.875rem;
+  border-left: 2.5px solid rgba(99, 102, 241, 0.3);
+  background: rgba(99, 102, 241, 0.06);
+  padding: 0.5rem 0.875rem;
+  border-radius: 0.5rem;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.08);
+}
+
+.home-integrated .form-group-full {
+  grid-column: 1 / -1;
+}
+
+/* utility spans */
+.home-integrated .col-span-1 { grid-column: span 1; }
+.home-integrated .col-span-2 { grid-column: span 2; }
+.home-integrated .col-span-3 { grid-column: span 3; }
+.home-integrated .col-span-4 { grid-column: span 4; }
+.home-integrated .col-span-6 { grid-column: span 6; }
+
+/* Large screens: keep 6 columns */
+@media (min-width: 1400px) {
+  .home-integrated .form-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
+/* Desktop/tablet fallback */
+@media (max-width: 1200px) {
+  .home-integrated .form-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .home-integrated .form-group { grid-column: span 2; }
+}
+
+@media (max-width: 1024px) {
+  .home-integrated .form-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .home-integrated .form-group { grid-column: span 1; }
+}
+
+/* Global form field styling scoped */
+.home-integrated .form-group {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.home-integrated .radio-group-inline {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.home-integrated .radio-label-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.875rem 1.5rem;
+  background: rgba(255,255,255,0.04);
+  border: 2px solid rgba(255,255,255,0.1);
+  border-radius: 0.875rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-weight: 500;
+  font-size: 0.95rem;
+  min-height: 3.25rem;
+  justify-content: flex-start;
+  box-shadow: 
+    0 2px 8px rgba(0,0,0,0.06),
+    inset 0 1px 2px rgba(255,255,255,0.05);
+  position: relative;
+  overflow: hidden;
+}
+
+.home-integrated .radio-label-inline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(99,102,241,0.15), transparent);
+  transition: left 0.5s ease;
+}
+
+.home-integrated .radio-label-inline:hover::before {
+  left: 100%;
+}
+
+.home-integrated .radio-label-inline:hover {
+  background: rgba(99,102,241,0.08);
+  border-color: rgba(99,102,241,0.3);
+  transform: translateY(-2px);
+  box-shadow: 
+    0 4px 16px rgba(99,102,241,0.2),
+    inset 0 1px 2px rgba(255,255,255,0.08);
+}
+
+.home-integrated .radio-label-inline input[type="radio"] {
+  width: 1.125rem;
+  height: 1.125rem;
+  accent-color: #6366f1;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.home-integrated .radio-label-inline input[type="radio"]:hover {
+  transform: scale(1.1);
+}
+
+/* selected state: modern browsers support :has, provide a fallback */
+.home-integrated .radio-label-inline:has(input[type="radio"]:checked) {
+  background: linear-gradient(135deg, rgba(99,102,241,0.2), rgba(139,92,246,0.15));
+  border-color: #6366f1;
+  box-shadow: 
+    0 8px 30px rgba(99,102,241,0.3),
+    0 4px 12px rgba(99,102,241,0.2),
+    inset 0 1px 2px rgba(255,255,255,0.3);
+  transform: translateY(-2px) scale(1.02);
+}
+
+/* Add a glow effect to checked radio buttons */
+.home-integrated .radio-label-inline:has(input[type="radio"]:checked)::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 0.875rem;
+  box-shadow: 0 0 20px rgba(99,102,241,0.4);
+  opacity: 0.6;
+  z-index: -1;
+}
+
+/* fallback when :has isn't supported - style the label text */
+.home-integrated .radio-label-inline input[type="radio"]:checked + span {
+  color: var(--accent-primary);
+  font-weight: 700;
+}
+
+.home-integrated .radio-label-inline span {
+  display: inline-block;
+  padding: 0 0.25rem;
+}
+
+.home-integrated .loading-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 4rem 0;
+}
+
+.home-integrated .loading-container {
+  text-align: center;
+  max-width: 400px;
+}
+
+.home-integrated .loading-container h3 {
+  color: var(--text-primary);
+  margin: 1rem 0 0.5rem;
+  font-size: 1.5rem;
+}
+
+.home-integrated .loading-container p {
+  color: var(--text-secondary);
+}
+
+.home-integrated .recommendations-section {
+  margin-top: 3rem;
+}
+
+.home-integrated .recommendations-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+  gap: 2rem;
+}
+
+.home-integrated .header-content {
+  flex: 1;
+}
+
+.home-integrated .header-actions {
+  display: flex;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.home-integrated .summary-header {
+  margin-bottom: 1.5rem;
+}
+
+.home-integrated .summary-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.home-integrated .summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+.home-integrated .summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.home-integrated .summary-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.home-integrated .summary-value {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.home-integrated .btn-outline {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+.home-integrated .btn-outline:hover {
+  background: var(--bg-card);
+  border-color: var(--accent-primary);
+}
+
+/* Responsive Design */
+/* Tablet breakpoint - 2 columns */
+@media (max-width: 1024px) {
+  .home-integrated .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem;
+  }
+  
+  .profile-section {
+    max-width: 100%;
+    padding: 2rem;
+  }
+}
+
+/* Mobile breakpoint - 1 column */
+@media (max-width: 768px) {
+  .home-integrated .container {
+    padding: 0 1rem;
+  }
+
+  .home-integrated .hero-title {
+    font-size: 2rem;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .home-integrated .hero-description {
+    font-size: 0.95rem;
+  }
+
+  .profile-section {
+    padding: 2rem 1rem;
+    margin-bottom: 2rem;
+  }
+  
+  .home-integrated .form-grid {
+    padding: 0 0.5rem;
+  }
+
+  .home-integrated .recommendations-header {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .home-integrated .header-actions {
+    width: 100%;
+    justify-content: stretch;
+  }
+
+  .home-integrated .header-actions .btn {
+    flex: 1;
+  }
+
+  .home-integrated .summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .home-integrated .section-title {
+    font-size: 1.5rem;
+  }
+
+  .home-integrated .form-row {
+    flex-direction: column;
+  }
+
+  .home-integrated .form-group {
+    margin-bottom: 1rem;
+  }
+
+  .home-integrated .form-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .home-integrated .policy-type-section {
+    padding: 1rem;
+  }
+
+  .home-integrated .radio-group-inline {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .home-integrated .radio-label-inline {
+    justify-content: flex-start;
+  }
+}
+
+/* Form content wrapper for readability */
+.home-integrated .profile-section .form-section {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* Enhanced form actions */
+.home-integrated .form-actions {
+  margin-top: 3rem;
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.profile-section .btn-primary {
+  padding: 1.5rem 3rem;
+  border-radius: 1rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  min-width: 250px;
+  box-shadow: 
+    0 20px 50px rgba(99,102,241,0.3),
+    0 8px 25px rgba(99,102,241,0.2),
+    inset 0 2px 0 rgba(255,255,255,0.3),
+    inset 0 -2px 0 rgba(0,0,0,0.2);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.profile-section .btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.6s ease;
+}
+
+.profile-section .btn-primary:hover::before {
+  left: 100%;
+}
+
+.profile-section .btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 20px 50px rgba(99,102,241,0.35),
+    0 8px 25px rgba(99,102,241,0.2);
+}
+
+.profile-section .btn-primary:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+  .home-integrated .form-actions {
+    justify-content: center;
+    flex-direction: column;
+  }
+  .profile-section .btn-primary {
+    width: 100%;
+  }
+}
+
+/* when form-actions is full-width, center the button */
+.home-integrated .form-actions.form-group-full {
+  justify-content: center;
+}
+
+@media (max-width: 480px) {
+  .home-integrated .hero-section {
+    padding: 2rem 0 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .home-integrated .hero-title {
+    font-size: 1.75rem;
+  }
+
+  .home-integrated .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-section {
+    padding: 1rem;
+  }
+}
+
+/* Form Wizard Specific Styles */
+/* Prevent horizontal overflow globally */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+.form-wizard-container {
+  /* Full-width breakout pattern - fixed for proper viewport handling */
+  width: 100%;
+  max-width: min(1450px, calc(100vw - 1rem));
+  margin: 0 auto;
+  box-sizing: border-box;
+  
+  border-radius: 8px;
+  padding: clamp(1rem, 2vw, 1.5rem) clamp(0.75rem, 1.5vw, 1rem);
+  backdrop-filter: blur(20px) saturate(1.3);
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.02) 0%, 
+    rgba(255, 255, 255, 0.01) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-left: none;
+  border-right: none;
+  box-shadow: 
+    0 10px 30px rgba(0, 0, 0, 0.15),
+    0 4px 20px rgba(99, 102, 241, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  position: relative;
+  overflow-x: hidden;
+}
+
+.form-wizard-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.03) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.form-wizard-container > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* React Form Stepper Styling */
+.stepper-wrapper {
+  max-width: min(800px, calc(100vw - 2rem));
+  margin: 0 auto 2rem;
+}
+
+.stepper-wrapper .RSPBprogressBar {
+  margin: 0 auto;
+  max-width: 700px;
+}
+
+.stepper-wrapper .RSPBstep {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.stepper-wrapper .RSPBstep:hover {
+  transform: scale(1.05);
+}
+
+.stepper-wrapper .RSPBstepLabel {
+  font-weight: 500 !important;
+  font-size: 0.875rem !important;
+  margin-top: 0.5rem !important;
+  color: var(--text-secondary) !important;
+}
+
+.stepper-wrapper .RSPBstep.RSPBcurrent .RSPBstepLabel {
+  color: #6366f1 !important;
+  font-weight: 600 !important;
+}
+
+.stepper-wrapper .RSPBstep.RSPBcompleted .RSPBstepLabel {
+  color: var(--text-primary) !important;
+  font-weight: 600 !important;
+}
+
+.stepper-wrapper .RSPBprogressBarText {
+  font-weight: 700 !important;
+  font-size: 1rem !important;
+}
+
+.step-form-content {
+  max-width: min(1400px, calc(100vw - 1rem));
+  margin: 0 auto;
+}
+
+/* Old Step Indicator - Keep for legacy support or remove if not needed */
+.step-indicator {
+  max-width: min(1400px, calc(100vw - 1rem));
+  margin: 0 auto 0.75rem auto;
+  padding: 0 0.5rem;
+  box-sizing: border-box;
+  display: none; /* Hide old indicator when using new stepper */
+}
+
+.step-progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: min(400px, calc(100vw - 1rem));
+  margin: 0 auto;
+  padding: clamp(0.4rem, 1vw, 0.5rem);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 6px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 1px 10px rgba(0, 0, 0, 0.08);
+  position: relative;
+  box-sizing: border-box;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  flex: 1;
+}
+
+.step-number {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.7rem;
+  background: rgba(180, 180, 180, 0.3);
+  color: rgba(180, 180, 180, 0.8);
+  border: 1.5px solid rgba(180, 180, 180, 0.4);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-bottom: 0.2rem;
+  position: relative;
+  z-index: 3;
+}
+
+.step.active .step-number {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.6), rgba(139, 92, 246, 0.6));
+  color: white;
+  border-color: rgba(99, 102, 241, 0.5);
+  box-shadow: 
+    0 0 15px rgba(99, 102, 241, 0.3),
+    0 2px 10px rgba(99, 102, 241, 0.2);
+  transform: scale(1.05);
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 
+      0 0 15px rgba(99, 102, 241, 0.3),
+      0 2px 10px rgba(99, 102, 241, 0.2);
+  }
+  50% {
+    box-shadow: 
+      0 0 20px rgba(99, 102, 241, 0.5),
+      0 3px 12px rgba(99, 102, 241, 0.3);
+  }
+}
+
+.step.completed .step-number {
+  background: var(--accent-gradient);
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 0 15px rgba(99, 102, 241, 0.4);
+  opacity: 1;
+}
+
+/* Add checkmark for completed steps */
+.step.completed .step-number::after {
+  content: '✓';
+  position: absolute;
+  font-size: 0.5rem;
+  font-weight: 900;
+}
+
+/* Hover effects for steps */
+.step:hover .step-number {
+  transform: scale(1.05);
+  cursor: pointer;
+}
+
+.step-title {
+  font-size: 0.6rem;
+  font-weight: 400;
+  color: rgba(180, 180, 180, 0.8);
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.step.active .step-title {
+  color: rgba(99, 102, 241, 0.8);
+  font-weight: 600;
+}
+
+.step.completed .step-title {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* Connecting lines between steps */
+.step::after {
+  content: '';
+  position: absolute;
+  top: 12px;
+  left: calc(50% + 20px);
+  width: 60px;
+  height: 2px;
+  background: rgba(180, 180, 180, 0.5);
+  transition: background 0.4s ease;
+  z-index: 0;
+  border-radius: 1px;
+}
+
+.step:last-child::after {
+  display: none;
+}
+
+/* Color the line when step is completed */
+.step.completed::after {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+}
+
+/* Color the line when next step is active (showing progress to next step) */
+.step.active::after {
+  background: linear-gradient(90deg, rgba(99, 102, 241, 0.7), rgba(180, 180, 180, 0.4));
+}
+
+/* Wizard Form */
+.wizard-form {
+  max-width: min(1200px, calc(100vw - 2rem));
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.step-content {
+  background: rgba(255, 255, 255, 0.015);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  padding: clamp(0.75rem, 1.5vw, 1.25rem);
+  backdrop-filter: blur(10px);
+  min-height: 200px;
+  margin: 0 auto 0.75rem auto;
+  max-width: 1000px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+  overflow-y: auto;
+}
+
+.step-panel {
+  animation: fadeInUp 0.3s ease-out;
+  max-width: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+.step-container {
+  width: 100%;
+  max-width: min(1350px, calc(100vw - 2rem));
+  margin: 0 auto;
+  padding: 0;
+}
+
+.step-content {
+  width: 100%;
+  max-width: min(1320px, calc(100vw - 3rem));
+  margin: 0 auto;
+  padding: 0.75rem 0;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Apply animations to form elements */
+.home-integrated .form-group {
+  animation: slideIn 0.4s ease-out;
+}
+
+.home-integrated .field-group {
+  animation: scaleIn 0.5s ease-out;
+}
+
+.step-header {
+  text-align: center;
+  margin-bottom: 0.75rem;
+}
+
+.step-heading {
+  color: var(--text-primary);
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 700;
+  margin: 0 0 0.25rem 0;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.step-description {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Navigation */
+.wizard-navigation {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: min(1400px, calc(100vw - 1rem));
+  margin: 1rem auto 0;
+  padding: 1rem 0.75rem 0;
+  box-sizing: border-box;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.nav-spacer {
+  flex: 1;
+}
+
+.wizard-navigation .btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.75rem;
+  font-weight: 600;
+  border-radius: 0.75rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-size: 0.95rem;
+  min-width: 120px;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.wizard-navigation .btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.wizard-navigation .btn:hover::before {
+  left: 100%;
+}
+
+.wizard-navigation .btn-secondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 
+    0 4px 12px rgba(0,0,0,0.1),
+    inset 0 1px 2px rgba(255,255,255,0.1);
+}
+
+.wizard-navigation .btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
+  box-shadow: 
+    0 6px 20px rgba(0, 0, 0, 0.15),
+    inset 0 1px 2px rgba(255,255,255,0.15);
+}
+
+.wizard-navigation .btn-secondary:active {
+  transform: translateY(0);
+  box-shadow: 
+    0 2px 8px rgba(0, 0, 0, 0.1),
+    inset 0 1px 2px rgba(255,255,255,0.1);
+}
+
+.wizard-navigation .btn-primary {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  color: white;
+  border: 2px solid rgba(99,102,241,0.3);
+  box-shadow: 
+    0 6px 25px rgba(99, 102, 241, 0.4),
+    0 3px 12px rgba(99, 102, 241, 0.3),
+    inset 0 1px 2px rgba(255,255,255,0.3);
+}
+
+.wizard-navigation .btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+  transform: translateY(-3px);
+  box-shadow: 
+    0 8px 35px rgba(99, 102, 241, 0.5),
+    0 4px 15px rgba(99, 102, 241, 0.4),
+    inset 0 1px 2px rgba(255,255,255,0.4);
+}
+
+.wizard-navigation .btn-primary:active:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 
+    0 4px 20px rgba(99, 102, 241, 0.4),
+    0 2px 8px rgba(99, 102, 241, 0.3),
+    inset 0 1px 2px rgba(255,255,255,0.3);
+}
+
+.wizard-navigation .btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  background: linear-gradient(135deg, rgba(99,102,241,0.4) 0%, rgba(139,92,246,0.4) 100%);
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.15);
+}
+
+/* Icon sizing in buttons */
+.wizard-navigation .btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .form-wizard-container {
+    padding: 1rem 0.75rem;
+  }
+  
+  .step-indicator {
+    margin-bottom: 0.75rem;
+    padding: 0;
+  }
+  
+  .step-progress {
+    padding: 0.5rem 0.375rem;
+    max-width: 100%;
+  }
+  
+  .step-number {
+    width: 22px;
+    height: 22px;
+    font-size: 0.65rem;
+  }
+  
+  .step-title {
+    font-size: 0.55rem;
+    margin-top: 0.2rem;
+  }
+  
+  .step::after {
+    width: 35px;
+    left: calc(100% + 8px);
+  }
+  
+  .step-content {
+    padding: 1rem 0.875rem;
+    min-height: 180px;
+  }
+  
+  .step-heading {
+    font-size: 1.25rem;
+  }
+  
+  .step-description {
+    font-size: 0.875rem;
+  }
+  
+  .form-wizard-container .field-group .form-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  
+  .wizard-navigation {
+    padding: 1rem 0.5rem 0;
+    gap: 0.75rem;
+  }
+  
+  .wizard-navigation .btn {
+    padding: 0.75rem 1.25rem;
+    min-width: 100px;
+    font-size: 0.875rem;
+  }
+  
+  /* Better mobile input styling */
+  .form-wizard-container .form-input,
+  .form-wizard-container .form-select {
+    padding: 0.875rem 1rem;
+    font-size: 0.9rem;
+  }
+  
+  .form-wizard-container .radio-label-inline {
+    padding: 0.75rem 1rem;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .form-wizard-container {
+    padding: 0.5rem 0.25rem;
+  }
+  
+  .step-progress {
+    padding: 0.25rem 0.15rem;
+  }
+  
+  .step-number {
+    width: 18px;
+    height: 18px;
+    font-size: 0.55rem;
+  }
+  
+  .step-title {
+    font-size: 0.45rem;
+  }
+  
+  .step::after {
+    width: 25px;
+    left: calc(100% + 4px);
+  }
+  
+  .step-content {
+    padding: 0.5rem;
+    border-radius: 12px;
+    min-height: 160px;
+  }
+  
+  .step-header {
+    margin-bottom: 0.5rem;
+  }
+  
+  .form-wizard-container .field-group {
+    padding: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .wizard-navigation .btn {
+    padding: 0.5rem 0.75rem;
+    min-width: 70px;
+    font-size: 0.75rem;
+  }
+}
+
+/* Large screens - maximize horizontal space */
+@media (min-width: 1200px) {
+  .form-wizard-container .field-group .form-grid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem 1.5rem;
+  }
+}
+
+@media (min-width: 1400px) {
+  .form-wizard-container .field-group .form-grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem 2rem;
+  }
+}
+
+/* Dark theme adjustments for stepper */
+body.dark .stepper-wrapper {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+body.dark .stepper-wrapper .RSPBstepLabel {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+body.dark .stepper-wrapper .RSPBstep.RSPBcurrent .RSPBstepLabel {
+  color: #818cf8 !important;
+}
+
+body.dark .stepper-wrapper .RSPBstep.RSPBcompleted .RSPBstepLabel {
+  color: rgba(255, 255, 255, 0.95) !important;
+}
