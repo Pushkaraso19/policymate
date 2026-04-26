@@ -1,40 +1,75 @@
-import { Shield, Github, Twitter, Linkedin } from "lucide-react"
-import "../styles/Footer.css"
+import React from 'react';
+import { Shield, ArrowUpRight } from 'lucide-react';
+import '@/styles/footer.css';
 
-function Footer() {
-  const currentYear = new Date().getFullYear()
-
+const Footer = () => {
   return (
-    <footer className="footer">
-      <div className="container">
-        <div className="footer-content">
-          <div className="footer-brand">
-            <div className="footer-logo">
-              <Shield className="footer-logo-icon" />
-              <span className="footer-logo-text">PolicyMate</span>
-            </div>
-            <p className="footer-description">
-              AI-powered insurance advisor helping you find the perfect policy for your needs.
-            </p>
-          </div>
+    <footer className="pm-footer">
+      <div className="pm-footer-inner">
+        <div className="pm-footer-grid">
+
+          {/* Brand */}
           <div>
-            <div className="footer-column">
-              <h4 className="footer-title">Connect</h4>
-              <div className="footer-social">
-                <a href="https://github.com/Pushkaraso19/policymate" className="social-link" aria-label="GitHub">
-                  <Github size={20} />
-                </a>
-              </div>
+            <a className="pm-logo" href="/">
+              <span className="pm-logo-name">Policy Mate</span>
+            </a>
+            <p className="pm-footer-brand-desc">
+              AI-powered insurance discovery and comparison. Compare categories, inspect premiums,
+              evaluate coverage depth, and make decisions with transparent reasoning.
+            </p>
+            <div className="pm-footer-pill">
+              <Shield size={10} /> Real policy data. Better shortlisting.
             </div>
+          </div>
+
+          {/* Explore */}
+          <div>
+            <div className="pm-footer-col-label">Explore</div>
+            <ul className="pm-footer-links">
+              {[
+                ['#categories',  'Insurance Categories'],
+                ['#features',    'Platform Features'],
+                ['#how-it-works','How It Works'],
+                ['#compare',     'Compare Policies'],
+              ].map(([h, l]) => (
+                <li key={l}><a href={h} className="pm-footer-link">{l}</a></li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Start */}
+          <div>
+            <div className="pm-footer-col-label">Start</div>
+            <ul className="pm-footer-links">
+              {[
+                ['Create Account',       '/register'],
+                ['Login',                '/login'],
+                ['Browse Policies',      '/policies-explore'],
+                ['Get Recommendations',  '/register'],
+              ].map(([l, h]) => (
+                <li key={l}>
+                  <a href={h} className="pm-footer-link">
+                    {l} <ArrowUpRight size={11} />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
-        <div className="footer-bottom">
-          <p className="footer-copyright">© {currentYear} PolicyMate. All rights reserved.</p>
+        <div className="pm-footer-bottom">
+          <span className="pm-footer-copy">
+            © {new Date().getFullYear()} Policy Mate. Powered by AI. Made for India.
+          </span>
+          <div className="pm-footer-tagline">
+            <span>Real policy comparison</span>
+            <span>·</span>
+            <span>Cleaner decisions</span>
+          </div>
         </div>
       </div>
     </footer>
-  )
-}
+  );
+};
 
-export default Footer
+export default Footer;

@@ -1,0 +1,110 @@
+.pm-profile-setup-root {
+  background:
+    radial-gradient(ellipse 58% 46% at 90% 12%, rgba(13, 148, 136, 0.1) 0%, transparent 62%),
+    radial-gradient(ellipse 44% 34% at 8% 90%, rgba(249, 115, 22, 0.08) 0%, transparent 60%),
+    var(--bg-2);
+}
+
+.pm-profile-setup-header {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(14px);
+}
+
+.pm-profile-setup-brand {
+  font-family: var(--heading-font);
+  color: var(--text);
+}
+
+.pm-profile-setup-main {
+  position: relative;
+}
+
+.pm-profile-setup-main::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 56px 56px;
+  opacity: 0.2;
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 20%, black 30%, transparent 100%);
+}
+
+.pm-profile-setup-main > * {
+  position: relative;
+  z-index: 1;
+}
+
+.pm-profile-setup-card {
+  border-radius: 20px;
+  background: var(--bg);
+}
+
+.pm-profile-setup-root .pm-page-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--primary);
+  background: var(--primary-light);
+  border: 1px solid rgba(13, 148, 136, 0.2);
+  padding: 3px 11px;
+  border-radius: 100px;
+  margin-bottom: 0.7rem;
+}
+
+.pm-profile-setup-root .pm-page-title {
+  margin: 0 0 0.4rem;
+  font-family: var(--heading-font);
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.pm-profile-setup-root .pm-page-title em {
+  color: var(--primary);
+  font-style: normal;
+}
+
+.pm-profile-setup-root .pm-page-sub {
+  font-size: 0.9rem;
+  color: var(--muted);
+  font-weight: 300;
+  line-height: 1.65;
+}
+
+.pm-profile-setup-card label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  font-weight: 700;
+  color: var(--text-2);
+}
+
+.pm-profile-setup-card input,
+.pm-profile-setup-card button[role='combobox'] {
+  background: var(--bg-2) !important;
+  border-color: var(--border) !important;
+}
+
+.pm-profile-setup-card input:focus,
+.pm-profile-setup-card button[role='combobox']:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12) !important;
+  background: var(--bg) !important;
+}
+
+.pm-profile-setup-root .btn-pill.bg-primary {
+  background: var(--accent) !important;
+}
+
+.pm-profile-setup-root .btn-pill.bg-primary:hover {
+  background: var(--accent-dark) !important;
+}

@@ -1,71 +1,81 @@
-import { Shield, TrendingUp, CheckCircle } from "lucide-react"
-import "../styles/PolicyCard.css"
+import React from 'react';
+import { ArrowRight, Bookmark, Star } from 'lucide-react';
+import '@/styles/policy-card.css';
 
-function PolicyCard({ policy }) {
-  const formatCurrency = (amount) => {
-    return new Intl.NumberFormat("en-IN", {
-      style: "currency",
-      currency: "INR",
-      maximumFractionDigits: 0,
-    }).format(amount)
-  }
+const PolicyCard = ({
+  policy,
+  onViewDetails,
+  onToggleSave,
+  isSaved = false,
+  showSaveButton = true,
+  viewLabel = 'View details',
+  testIdPrefix = 'policy-card',
+}) => {
+  const handleViewDetails = (event) => {
+    event.stopPropagation();
+    onViewDetails?.(policy, event);
+  };
 
-  const getScoreColor = (score) => {
-    if (score >= 90) return "score-excellent"
-    if (score >= 80) return "score-good"
-    if (score >= 70) return "score-fair"
-    return "score-poor"
-  }
+  const handleToggleSave = (event) => {
+    event.stopPropagation();
+    onToggleSave?.(policy);
+  };
 
   return (
-    <div className="policy-card card">
-      <div className="policy-header">
-        <div className="policy-company">
-          <Shield size={20} />
-          <span>{policy.company}</span>
-        </div>
-        <div className={`policy-score ${getScoreColor(policy.score)}`}>
-          <TrendingUp size={16} />
-          <span>{policy.score}</span>
-        </div>
-      </div>
-
-      <h3 className="policy-name">{policy.policyName}</h3>
-
-      <div className="policy-type">
-        <span className="badge badge-primary">{policy.type}</span>
-      </div>
-
-      <div className="policy-details">
-        <div className="policy-detail-item">
-          <span className="detail-label">Coverage</span>
-          <span className="detail-value">{formatCurrency(policy.coverage)}</span>
-        </div>
-        <div className="policy-detail-item">
-          <span className="detail-label">Premium</span>
-          <span className="detail-value">{formatCurrency(policy.premium)}/year</span>
-        </div>
-        <div className="policy-detail-item">
-          <span className="detail-label">CSR</span>
-          <span className="detail-value">{policy.csr}%</span>
+    <article className="pm-policy-card-shell" data-testid={`${testIdPrefix}-${policy.id}`}>
+      <div className="pm-policy-card-head">
+        <span className="pm-policy-card-category">{policy.category || 'General'}</span>
+        <div className="pm-policy-card-head-actions">
+          <span className="pm-policy-card-rating">
+            <Star className="h-3 w-3 pm-policy-card-rating-icon" />
+            {Number(policy.rating || 0).toFixed(1)}/5
+          </span>
+          {showSaveButton ? (
+            <button
+              type="button"
+              className={`pm-policy-card-save-btn ${isSaved ? 'is-saved' : ''}`}
+              aria-label={isSaved ? 'Remove from saved policies' : 'Save policy'}
+              onClick={handleToggleSave}
+              data-testid={`${testIdPrefix}-save-${policy.id}`}
+            >
+              <Bookmark className="h-3.5 w-3.5" />
+            </button>
+          ) : null}
         </div>
       </div>
 
-      <div className="policy-features">
-        <h4 className="features-title">Key Features</h4>
-        <ul className="features-list">
-          {policy.features.slice(0, 3).map((feature, index) => (
-            <li key={index} className="feature-item">
-              <CheckCircle size={16} />
-              <span>{feature}</span>
-            </li>
-          ))}
-        </ul>
+      <h3 className="pm-policy-card-name">{policy.name}</h3>
+      <p className="pm-policy-card-provider">{policy.provider}</p>
+
+      <div className="pm-policy-card-metrics">
+        <div className="pm-policy-card-metric">
+          <p className="pm-policy-card-metric-label">Coverage</p>
+          <p className="pm-policy-card-metric-value">₹{Number(policy.coverage_amount || 0).toLocaleString()}</p>
+        </div>
+        <div className="pm-policy-card-divider" />
+        <div className="pm-policy-card-metric">
+          <p className="pm-policy-card-metric-label">Premium/yr</p>
+          <p className="pm-policy-card-metric-value pm-policy-card-metric-accent">₹{Number(policy.premium_annual || 0).toLocaleString()}</p>
+        </div>
+        <div className="pm-policy-card-divider" />
+        <div className="pm-policy-card-metric">
+          <p className="pm-policy-card-metric-label">Settlement Ratio</p>
+          <p className="pm-policy-card-metric-value">
+            {policy.claim_settlement_ratio != null ? `${Number(policy.claim_settlement_ratio).toFixed(1)}%` : 'N/A'}
+          </p>
+        </div>
       </div>
 
-      <button className="btn btn-primary btn-full">View Details</button>
-    </div>
-  )
-}
+      <button
+        type="button"
+        className="pm-policy-card-cta"
+        onClick={handleViewDetails}
+        data-testid={`${testIdPrefix}-details-${policy.id}`}
+      >
+        {viewLabel} <ArrowRight className="h-3 w-3 pm-policy-card-cta-icon" />
+      </button>
+    </article>
+  );
+};
 
-export default PolicyCard
+export default PolicyCard;

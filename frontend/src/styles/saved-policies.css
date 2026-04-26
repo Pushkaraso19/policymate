@@ -1,0 +1,112 @@
+.pm-saved-page {
+  position: relative;
+}
+
+.pm-saved-page .card-flat {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--bg);
+}
+
+.pm-saved-page .card-flat:hover {
+  border-color: rgba(13, 148, 136, 0.28);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+}
+
+.pm-saved-page .btn-pill.bg-primary {
+  background: var(--accent) !important;
+}
+
+.pm-saved-page .btn-pill.bg-primary:hover {
+  background: var(--accent-dark) !important;
+}
+
+.pm-saved-page .card-flat [class*='bg-primary/10'] {
+  background: var(--accent-light) !important;
+  color: var(--accent-dark) !important;
+  border: 1px solid rgba(249, 115, 22, 0.22);
+}
+
+.pm-saved-page [data-testid^='unsave-btn-'] {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.pm-saved-page [data-testid^='unsave-btn-']:hover {
+  border-color: rgba(13, 148, 136, 0.24);
+}
+
+.pm-saved-page [data-testid^='unsave-btn-'] svg.fill-primary {
+  fill: var(--accent) !important;
+  color: var(--accent) !important;
+}
+
+.pm-saved-page .pm-saved-empty-state {
+  min-height: 250px;
+  padding: 2rem 1.25rem;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.62);
+}
+
+.pm-saved-page .pm-saved-empty-orb {
+  width: 62px;
+  height: 62px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 0.75rem;
+  border: 1px solid rgba(100, 116, 139, 0.2);
+  background: rgba(248, 250, 252, 0.9);
+}
+
+.pm-saved-page .pm-saved-empty-icon {
+  color: #64748b;
+}
+
+.pm-saved-page .pm-saved-empty-title {
+  margin: 0;
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #0f172a;
+}
+
+.pm-saved-page .pm-saved-empty-sub {
+  margin: 0.45rem auto 1rem;
+  max-width: 44ch;
+  font-size: 0.91rem;
+  line-height: 1.45;
+  color: #475569;
+}
+
+.pm-saved-page .pm-saved-empty-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .pm-saved-page .pm-saved-empty-title {
+    font-size: 1.3rem;
+  }
+
+  .pm-saved-page .pm-saved-empty-sub {
+    font-size: 0.86rem;
+  }
+}
+
+/* Bulk action bar animation */
+@keyframes pm-bar-slide-up {
+  from { opacity: 0; transform: translateX(-50%) translateY(12px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* Extra bottom padding when bar is showing (handled inline) */
+.pm-saved-page {
+  padding-bottom: 80px;
+}
+
